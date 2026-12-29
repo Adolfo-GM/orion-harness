@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orion Harness</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./surfaces.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <aside id="side">
+      <div class="brand drag"><img src="mark.png" alt=""><strong>Orion Harness</strong><button data-do="sidebar" class="icon" title="Hide sidebar (Ctrl+B)" data-icon="PanelLeft"></button></div>
+      <nav>
+        <button data-do="new" class="nav new"><span data-icon="SquarePen"></span>New chat<kbd data-key="N">Ctrl N</kbd></button>
+        <button data-do="search" class="nav"><span data-icon="Search"></span>Search chats<kbd data-key="K">Ctrl K</kbd></button>
+      </nav>
+      <div class="side-title"><span>Projects</span><button data-do="project-new" class="icon" title="New project" data-icon="FolderPlus"></button></div>
+      <div id="projects" class="scroll"></div>
+      <div class="side-foot">
+        <img class="traveler pixel" src="traveler.png" alt="">
+        <button data-do="providers" class="nav"><span data-icon="Boxes"></span>Models &amp; APIs</button>
+        <button data-do="settings" class="nav"><span data-icon="Settings2"></span>Settings<kbd data-key=",">Ctrl ,</kbd></button>
+      </div>
+    </aside>
+    <main>
+      <header class="drag">
+        <button data-do="sidebar" class="icon reveal" title="Show sidebar (Ctrl+B)" data-icon="PanelLeft"></button>
+        <div id="crumbs"></div>
+        <div class="spacer"></div>
+        <button class="icon" data-do="terminal-toggle" id="terminalButton" title="Toggle terminal (Ctrl+backtick)" data-icon="SquareTerminal"></button>
+        <button class="icon" data-do="files-toggle" id="filesButton" title="Toggle project files (Ctrl+E)" data-icon="PanelRight"></button>
+        <div id="windows">
+          <button data-do="min" title="Minimize" data-icon="Minus"></button>
+          <button data-do="max" title="Maximize or restore" data-icon="Square"></button>
+          <button data-do="close" title="Close window" data-icon="X"></button>
+        </div>
+      </header>
+      <div id="workspace">
+        <div id="conversation">
+          <div id="desk">
+            <div id="feed" class="scroll" aria-label="Conversation"><div id="messages"></div><div id="activity"></div></div>
+            <section id="welcome">
+              <div class="illustration"><img src="night.png" alt="" class="pixel"><span class="star a">✦</span><span class="star b">✦</span><span class="star c">+</span></div>
+              <h1>What are we building?</h1>
+            </section>
+            <div id="composer">
+              <div id="approval" aria-live="polite"></div>
+              <div id="promptBox">
+                <textarea rows="2" id="prompt" spellcheck="false" maxlength="100000" placeholder="Ask Orion to build, fix, or explore…" aria-label="Message Orion"></textarea>
+                <div class="tools">
+                  <button class="icon attach" data-do="context" title="Reference a project file" data-icon="Plus"></button>
+                  <button id="chooseModel" class="pick" data-do="models" aria-label="Choose model"></button>
+                  <button id="effort" class="pick" data-do="effort" title="Reasoning effort"></button>
+                  <div class="spacer"></div>
+                  <button id="submit" data-do="submit" title="Send message (Enter)" aria-label="Send message"></button>
+                </div>
+              </div>
+              <div class="under">
+                <button id="folders" data-do="project-switch" class="pick"></button>
+                <div class="spacer"></div>
+                <button id="mode" data-do="mode" class="pick"></button>
+                <button id="network" data-do="network" class="pick"></button>
+              </div>
+            </div>
+          </div>
+          <section id="terminal" hidden>
+            <div class="grip" id="termGrip"></div>
+            <div class="bar">
+              <span data-icon="SquareTerminal"></span><strong>Terminal</strong><span class="tiny muted">Orion shell</span>
+              <div class="spacer"></div>
+              <button data-do="terminal-help" title="Available commands" class="icon" data-icon="CircleHelp"></button>
+              <button data-do="terminal-clear" title="Clear output" class="icon" data-icon="Eraser"></button>
+              <button data-do="terminal-stop" title="Interrupt" class="icon stop" data-icon="Square"></button>
+              <button data-do="terminal-toggle" class="icon" title="Close terminal" data-icon="X"></button>
+            </div>
+            <div id="servers"></div>
+            <div id="tty" class="scroll"></div>
+            <div id="line"><span id="cwd"></span><span class="violet">❯</span><input id="cmd" aria-label="Terminal command" placeholder="Type help for commands" spellcheck="false" autocomplete="off"></div>
+          </section>
+        </div>
+        <aside id="files" hidden>
+          <div class="grip" id="fileGrip"></div>
+          <div class="bar">
+            <span data-icon="Files"></span><strong>Project files</strong><div class="spacer"></div>
+            <button data-do="file-new" class="icon" data-icon="FilePlus2" title="Create file"></button>
+            <button data-do="files-refresh" class="icon" data-icon="RefreshCw" title="Refresh tree"></button>
+            <button data-do="files-toggle" class="icon" data-icon="X" title="Close files"></button>
+          </div>
+          <div id="tree" class="scroll"></div>
+          <div id="editor" hidden>
+            <div class="bar"><span class="ellipsis" id="filename"></span><div class="spacer"></div><button class="icon" data-do="file-insert" data-icon="AtSign" title="Mention in chat"></button><button data-do="file-save" class="icon" title="Save file (Ctrl+S)" data-icon="Save"></button><button class="icon" data-do="file-close" title="Close editor" data-icon="X"></button></div>
+            <div id="textArea"><pre id="numbers"></pre><textarea id="source" spellcheck="false" wrap="off" aria-label="Edit file"></textarea></div>
+            <div id="fileInfo"></div>
+          </div>
+        </aside>
+      </div>
+      <footer id="status"></footer>
+    </main>
+  </div>
+  <div id="popover" hidden></div>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status" popover="manual" hidden></div>
+</body>
+</html>

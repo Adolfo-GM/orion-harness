@@ -1,0 +1,9 @@
+Orion Harness
+Copyright 2026 Adolfo GM, OrionLabs
+
+Orion Harness is distributed under the Apache License, Version 2.0.
+The original interface, code and artwork in this distribution are by Adolfo GM, OrionLabs.
+
+Electron, Chromium, llama.cpp, supporting libraries, icons and fonts retain their
+respective authors' copyrights and licenses. The installed application includes
+third-party license texts. No model weights or provider credentials are included.

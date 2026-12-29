@@ -1,0 +1,40 @@
+{
+  "name": "orion-harness",
+  "productName": "Orion Harness",
+  "version": "1.0.0",
+  "description": "A project-scoped desktop agent for cloud and local models",
+  "main": "main.cjs",
+  "author": "Adolfo GM, OrionLabs",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "bundle": "node build/bundle.mjs",
+    "start": "node build/run.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "dist": "node build/package.mjs",
+    "format": "prettier --write main.cjs preload.cjs \"{build,client,lib,shared,tests}/**/*.{mjs,cjs}\" \"ui/*.css\""
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/silkscreen": "^5.2.0",
+    "dompurify": "^3.3.0",
+    "esbuild-wasm": "0.28.2",
+    "fflate": "0.8.4",
+    "just-bash": "3.6.5",
+    "lucide": "^0.562.0",
+    "marked": "^17.0.0",
+    "modern-tar": "0.7.7",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "7zip-bin": "^5.2.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "resedit": "^3.0.0"
+  }
+}

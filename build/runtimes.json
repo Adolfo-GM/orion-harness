@@ -1,0 +1,39 @@
+{
+  "electron": "45.8.2",
+  "nsis": {
+    "url": "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z",
+    "sha256": "9877df902530f96357d13a7a31ae2b9df67f48b11ffc9a1700a7c961574ec5fa"
+  },
+  "targets": {
+    "win32-x64": {
+      "electron": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3",
+      "tag": "b13773",
+      "file": "win-cpu-x64.zip",
+      "sha256": "e0e787daf5426ae7a105c93220541e4c380cc030a74eed23a069a1aa15568bf9"
+    },
+    "linux-x64": {
+      "electron": "fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3",
+      "tag": "b13773",
+      "file": "ubuntu-x64.tar.gz",
+      "sha256": "d6623c4329fe395ab3f8aced299a26dbc5084d1521dfc24b6de0b9f3ad32c427"
+    },
+    "linux-arm64": {
+      "electron": "95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc",
+      "tag": "b13773",
+      "file": "ubuntu-arm64.tar.gz",
+      "sha256": "a7091d5bb1012642b1766fe752bb276f8aee340b05ec8db914bdb9e6f3470e4b"
+    },
+    "darwin-arm64": {
+      "electron": "4b70082b29acbb746d1a0d4f20290ca7f988f2c07a29a2082b2b3b88bac79b1e",
+      "tag": "b13773",
+      "file": "macos-arm64.tar.gz",
+      "sha256": "9c01839b7ab8b0a0722aeef27f78389e79e9168be55055c605d704e60e409d3d"
+    },
+    "darwin-x64": {
+      "electron": "5f24b6b10fdc4c40ca1ff4927cc4f7f29a3743f63230a4970d10c282f5b8ab2f",
+      "tag": "b13000",
+      "file": "macos-x64.tar.gz",
+      "sha256": "bfb6da6661087f965e53f23b3de8819f4a0bc64e4181c18da30160a2cad8af6e"
+    }
+  }
+}

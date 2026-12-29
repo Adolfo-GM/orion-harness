@@ -1,0 +1,15 @@
+/node_modules/
+/build-out/
+/dist/
+/ui/app.js
+/ui/*.woff2
+/.orion-test-*
+/.test-*
+*.log
+*.gguf
+*.key
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/
